@@ -154,6 +154,9 @@ window_rules:
       - window_process: { equals: 'Lively' }
         window_class: { regex: 'HwndWrapper' }
 
+      # Let Listary manage its own launcher and search windows.
+      - window_process: { equals: 'Listary' }
+
 binding_modes:
   # When enabled, the focused window can be resized via arrow keys or HJKL.
   - name: 'resize'
@@ -266,7 +269,8 @@ keybindings:
   # - commands: ['shell-exec %USERPROFILE%\.vocal\wezterm\bin\wezterm-gui.exe start -- wsl -d arch']
     bindings: ['f13+enter']
 
-  - commands: ['shell-exec %USERPROFILE%\AppData\Local\FlowLauncher\Flow.Launcher.exe']
+  # Open the Listary launcher (the same view as pressing Ctrl twice).
+  - commands: ['shell-exec C:\PROGRA~1\Listary\Listary.exe --url-schema=listary://show-launcher']
     bindings: ['f13+d']
 
   - commands: ['shell-exec C:\tools\snipaste\Snipaste.exe snip']
