@@ -10,6 +10,33 @@ Set-PSReadLineOption -BellStyle None
 # ============
 
 # ===
+# === Common cases
+# ===
+$tmp = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links"
+if ((Test-Path $tmp) -and (-not ($env:PATH -split ";" -contains $tmp))) {
+    $env:PATH = "$tmp;$env:PATH"
+}
+
+# ===
+# === Special cases
+# ===
+if (Get-Command go -ErrorAction SilentlyContinue) {
+    $env:GOPATH = Join-Path (Split-Path (Split-Path (Get-Command go).Source -Parent) -Parent) "gopath"
+    $tmp = Join-Path $env:GOPATH "bin"
+    if ((Test-Path $tmp) -and (-not ($env:PATH -split ";" -contains $tmp))) {
+        $env:PATH = "$tmp;$env:PATH"
+    }
+}
+$tmp = "C:\tools\neovim\nvim-win64\bin"
+if ((Test-Path $tmp) -and (-not ($env:PATH -split ";" -contains $tmp))) {
+    $env:PATH = "$tmp;$env:PATH"
+}
+$tmp = Join-Path $env:LOCALAPPDATA "Programs\OpenAI\Codex\bin"
+if ((Test-Path $tmp) -and (-not ($env:PATH -split ";" -contains $tmp))) {
+    $env:PATH = "$tmp;$env:PATH"
+}
+
+# ===
 # === In sequences, last in first out.
 # ===
 $vocal = "$HOME\.vocal"
@@ -27,20 +54,9 @@ Get-ChildItem -Path $vocal -Directory | ForEach-Object {
 if (-not ($env:PATH -split ";" -contains $vocal)) {
     $env:PATH = "$vocal;$env:PATH"
 }
-$vocalunderscore = "$vocal\_"
-if (-not ($env:PATH -split ";" -contains $vocalunderscore)) {
-    $env:PATH = "$vocalunderscore;$env:PATH"
-}
-
-# ===
-# === Other special cases
-# ===
-if (Get-Command go -ErrorAction SilentlyContinue) {
-    $env:GOPATH = Join-Path (Split-Path (Split-Path (Get-Command go).Source -Parent) -Parent) "gopath"
-    $tmp = Join-Path $env:GOPATH "bin"
-    if ((Test-Path $tmp) -and (-not ($env:PATH -split ";" -contains $tmp))) {
-        $env:PATH = "$tmp;$env:PATH"
-    }
+$vocalzero = "$vocal\0"
+if (-not ($env:PATH -split ";" -contains $vocalzero)) {
+    $env:PATH = "$vocalzero;$env:PATH"
 }
 
 
