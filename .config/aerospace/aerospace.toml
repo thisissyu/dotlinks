@@ -109,6 +109,10 @@ alt-9 = 'workspace 9'
 # alt-p = "exec-and-forget aerospace list-workspaces --monitor focused --empty no | aerospace workspace prev || aerospace workspace $(aerospace list-workspaces --monitor focused --empty no | tail -n 1)"
 alt-n = 'workspace next'
 alt-p = 'workspace prev'
+alt-ctrl-n = 'focus-monitor next'
+alt-ctrl-p = 'focus-monitor prev'
+alt-ctrl-shift-n = 'move-node-to-monitor --focus-follows-window --wrap-around next'
+alt-ctrl-shift-p = 'move-node-to-monitor --focus-follows-window --wrap-around prev'
 
 alt-shift-1 = 'exec-and-forget aerospace move-node-to-workspace 1 && aerospace workspace 1'
 alt-shift-2 = 'exec-and-forget aerospace move-node-to-workspace 2 && aerospace workspace 2'
